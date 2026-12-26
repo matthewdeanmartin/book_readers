@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-pCpzBAhbUvzob+JhWwO2IDuVvjbxosYZPe/7lSsOKZkaFA1ZrCfu4oSgZrj69AXt' 'sha384-alFf5megy5m08MV6N21G2Lv4Ny+FTAO/ElmHo9Ebk7JcQEmi2Akq7maV8hTLcA6M'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trending Books</title>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"
+            integrity="sha384-pCpzBAhbUvzob+JhWwO2IDuVvjbxosYZPe/7lSsOKZkaFA1ZrCfu4oSgZrj69AXt" crossorigin="anonymous"></script>
     <style>
         :root {
             --bg-color: #121212;
@@ -229,14 +231,14 @@
 <body>
 
     <header>
-        <button class="icon-btn" onclick="handleBack()">
+        <button class="icon-btn">
             <i data-lucide="arrow-left"></i>
         </button>
 
         <h1>Trending Books</h1>
 
         <div class="genre-select-wrapper">
-            <select id="genre-filter" class="genre-select" onchange="filterBooks()">
+            <select id="genre-filter" class="genre-select">
                 <option value="all">All Genres</option>
                 <option value="my-story">My Stories</option>
                 <option value="romance">Romance</option>
@@ -315,7 +317,9 @@
 
     <script>
         // Initialize Icons
-        lucide.createIcons();
+        window.lucide?.createIcons();
+        document.querySelector('.icon-btn').addEventListener('click', handleBack);
+        document.getElementById('genre-filter').addEventListener('change', filterBooks);
 
         /* --- 1. BACK BUTTON LOGIC --- */
         function handleBack() {

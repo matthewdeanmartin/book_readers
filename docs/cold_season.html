@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-pCpzBAhbUvzob+JhWwO2IDuVvjbxosYZPe/7lSsOKZkaFA1ZrCfu4oSgZrj69AXt' 'sha384-MSFqz+oh2a9C3fBR3FXmoc2985ZGJIvLWQoG+0w3iys4cyLj0vZdrFPCt2ptREf/'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cold Season - Smart Reader</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"
+            integrity="sha384-pCpzBAhbUvzob+JhWwO2IDuVvjbxosYZPe/7lSsOKZkaFA1ZrCfu4oSgZrj69AXt" crossorigin="anonymous"></script>
 
     <style>
         :root {
@@ -152,18 +154,18 @@
         </div>
 
         <div id="controls">
-            <button id="btn-next" class="read-btn" onclick="turnPage(1)">
+            <button id="btn-next" class="read-btn">
                 Read for more?
             </button>
 
             <div class="secondary-controls">
-                <button id="btn-prev" class="back-btn" onclick="turnPage(-1)">Back</button>
+                <button id="btn-prev" class="back-btn">Back</button>
 
                 <div style="display:flex; gap:5px;">
-                    <button class="text-btn" onclick="resizeFont(-2)" aria-label="Decrease font size">
+                    <button id="smaller" class="text-btn" aria-label="Decrease font size">
                         <i data-lucide="minus" width="14"></i> A
                     </button>
-                    <button class="text-btn" onclick="resizeFont(2)" aria-label="Increase font size">
+                    <button id="larger" class="text-btn" aria-label="Increase font size">
                         A <i data-lucide="plus" width="14"></i>
                     </button>
                 </div>
@@ -275,7 +277,11 @@
         const pageNumDisplay = document.getElementById('page-num-display');
         const totalPagesDisplay = document.getElementById('total-pages-display');
 
-        lucide.createIcons();
+        window.lucide?.createIcons();
+        document.getElementById('btn-next').addEventListener('click', () => turnPage(1));
+        document.getElementById('btn-prev').addEventListener('click', () => turnPage(-1));
+        document.getElementById('smaller').addEventListener('click', () => resizeFont(-2));
+        document.getElementById('larger').addEventListener('click', () => resizeFont(2));
 
         // 3. PAGINATION ALGORITHM (The Fix)
         function paginateContent() {
